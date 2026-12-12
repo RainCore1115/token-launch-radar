@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Token Launch Radar</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="orbit" aria-hidden="true"></div>
+    <div class="brand">
+      <span class="eyebrow">MAKE.FUN / RESEARCH TERMINAL</span>
+      <h1>Token Launch <b>Radar</b></h1>
+      <p id="sourceLine"></p>
+    </div>
+    <div class="stats" id="stats" aria-label="Snapshot statistics"></div>
+  </header>
+  <main>
+    <section class="method" aria-label="Methodology">
+      <div>
+        <span class="label">COMP-CALIBRATED RADAR V2</span>
+        <p><b>TVL × comp multiple × growth × maturity × breadth = implied value.</b>
+          Token-recorded comps need positive market cap and ≥$5M TVL. Winsorize mcap/TVL to [0.02, 4], then shrink category medians toward the global median with weight n/(n+12). Clamp the final multiple_used to [0.03, 1.0]. <span id="calibration"></span></p>
+      </div>
+      <div>
+        <p>The maturity hump peaks near 540 days, balancing demonstrated usage and launch optionality. Age since listing is a proxy. Growth clips 7D change to [−50%, +100%], with 0.35 sensitivity. Breadth adds 1.5% per extra chain, up to 13.5%.</p>
+        <p>A = watchlist + ≥8 category comps, B = ≥4 comps, C = otherwise. A/B scenarios span 0.45–2.2×, C spans 0.3–3×. <b>Records no token ≠ has none.</b></p>
+      </div>
+    </section>
+    <section class="controls" aria-label="Filter protocols">
+      <input id="search" type="search" placeholder="Search protocol or slug…" aria-label="Search protocol or slug">
+      <select id="category" aria-label="Category"><option value="">All categories</option></select>
+      <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+      <select id="minTvl" aria-label="Minimum TVL">
+        <option value="0">Any TVL</option><option value="10000000">$10M+</option>
+        <option value="50000000">$50M+</option><option value="100000000">$100M+</option>
+        <option value="500000000">$500M+</option>
+      </select>
+      <select id="confidence" aria-label="Confidence">
+        <option value="">All confidence</option><option>A</option><option>B</option><option>C</option>
+      </select>
+      <label class="toggle"><input id="watch" type="checkbox"> Watchlist only</label>
+      <span id="count" class="count" role="status"></span>
+    </section>
+    <section class="topbox" aria-labelledby="leadersTitle">
+      <div class="section-title">
+        <div><span class="label">SIGNAL LEADERS</span><h2 id="leadersTitle">Top 10 implied values</h2></div>
+        <span class="muted">FILTERED BOARD · LINEAR SCALE · USD</span>
+      </div>
+      <div id="topBars" class="topbars"></div>
+    </section>
+    <div class="section-title board-title">
+      <h2>Launch board</h2>
+      <span class="muted">INLINE BARS USE LOG SCALE · ★ WATCHLIST · SELECT A ROW FOR DETAILS</span>
+    </div>
+    <div class="tablewrap">
+      <table aria-label="Ranked launch candidates">
+        <thead><tr>
+          <th data-sort="rank"><button type="button">Rank <span class="sortdir"></span></button></th>
+          <th scope="col">Protocol</th><th scope="col">Category</th><th scope="col">Chains</th>
+          <th data-sort="tvl_usd"><button type="button">TVL <span class="sortdir"></span></button></th>
+          <th data-sort="change_7d"><button type="button">7D <span class="sortdir"></span></button></th>
+          <th data-sort="age_days"><button type="button">Age <span class="sortdir"></span></button></th>
+          <th data-sort="multiple_used"><button type="button">Multiple <span class="sortdir"></span></button></th>
+          <th data-sort="implied_value_usd"><button type="button">Implied value <span class="sortdir"></span></button></th>
+          <th scope="col">Confidence</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <section class="comps" aria-labelledby="compsTitle">
+      <div class="section-title">
+        <div><span class="label">CALIBRATION EVIDENCE</span><h2 id="compsTitle">Already trading</h2></div>
+        <span class="muted">TOP 24 BY SNAPSHOT MARKET CAP · ACTUAL MULTIPLES BEFORE GUARDS</span>
+      </div>
+      <div class="tablewrap">
+        <table aria-label="Live-token calibration protocols">
+          <thead><tr><th scope="col">Protocol</th><th scope="col">Category</th><th scope="col">TVL</th><th scope="col">Market cap</th><th scope="col">Actual mcap / TVL</th></tr></thead>
+          <tbody id="live"></tbody>
+        </table>
+      </div>
+    </section>
+    <footer>
+      Implied values are model estimates. Issuance and airdrops are uncertain. Scenario bands are sensitivity ranges, not confidence intervals.
+      TVL may overlap across protocols, so total implied is a sum of rows. Plans involve contract, bridge, liquidity, liquidation, issuer, and market risks.
+      <br>Snapshot <span id="foot"></span>. Records no token ≠ has none. No financial advice.
+    </footer>
+  </main>
+  <dialog id="detail" class="drawer" aria-labelledby="detailName">
+    <button id="close" type="button" class="close" aria-label="Close protocol details">×</button>
+    <div id="detailBody"></div>
+  </dialog>
+  <script src="../data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
