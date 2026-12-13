@@ -2,98 +2,98 @@ export type FarmProtocol = { name: string; category: string | null; chains: stri
 
 const supportedTemplates: Record<string, string[]> = {
   Dexs: [
-    'Route through {chain}, preferring the cheapest supported network; reserve $40–$90 for gas and verify the pair and withdrawal route before funding.',
+    'For funding, {routeCost}; verify the pair and withdrawal route before entry.',
     'Use a position within {tier} for a genuine swap or liquid-pair LP on {name}; check pool depth and fees first.',
-    'Make 2–3 deliberate swaps or one LP review weekly; rebalance a concentrated range only after price leaves the range you selected.',
-    'Keep the core position at {tier} for this TVL tier; scale only after confirming liquidity and withdrawal access, and do not manufacture volume.',
-    'Run the plan for 8–12 weeks, with two 15-minute sessions weekly; budget $80–$260 in transaction costs, separate from capital at risk.',
+    'Review swaps or the LP in {cadence}; rebalance a concentrated range only after price leaves your selected range. The transaction allowance is a budget, not an activity quota.',
+    'Keep the core position within {tier}; scale only after confirming liquidity and withdrawal access, and do not manufacture volume.',
+    '{budget}',
     'Withdraw if pool depth collapses, contract or admin controls change unexpectedly, or impermanent loss exceeds your limit; activity does not guarantee an airdrop.'
   ],
   Lending: [
-    'Use the cheapest supported {chain} route and reserve $35–$80 for gas; confirm the lending market and keep a separate repayment buffer.',
+    'For funding, {routeCost}; confirm the lending market and keep a separate repayment buffer.',
     'Supply a liquid asset to {name} with a {tier} core position; borrow only a small amount if the market supports it and keep health factor above 2.0.',
-    'Check rates, utilization, and collateral conditions in two 15-minute sessions weekly; repay rather than chase a temporarily higher rate.',
-    'Maintain the position for 8–12 weeks; budget $70–$240 in transaction costs, excluding the supplied capital and any debt exposure.',
+    'Check rates, utilization, and collateral conditions in {cadence}; repay rather than chase a temporarily higher rate.',
+    '{budget}',
     'Test deposits and withdrawals with a small amount first, then scale only if liquidity and the exit path are adequate.',
     'Repay and exit if oracle, liquidity, or liquidation conditions worsen; protocol use does not promise rewards or a token distribution.'
   ],
   Derivatives: [
-    'Fund the cheapest supported {chain} route and reserve $40–$100 for gas; verify margin, liquidation, and settlement rules before depositing.',
+    'For funding, {routeCost}; verify margin, liquidation, and settlement rules before depositing.',
     'Use a {tier} maximum trading float on {name}; keep leverage low or zero and confirm the market is liquid enough to exit.',
-    'Trade only in 2–3 weekly sessions of 15 minutes; review funding, fees, and total exposure before each order and avoid artificial churn.',
-    'Continue for 8–10 weeks and budget $100–$350 in fees, separate from the trading float, which can be lost.',
+    'Review trades in {cadence}; check funding, fees, and total exposure before each order and avoid artificial churn.',
+    '{budget}',
     'Start with a small test trade and record execution and slippage; do not add size to recover losses.',
     'Stop and close positions if funding becomes abnormal, liquidity thins, or platform risk rises; no token distribution is assured.'
   ],
   Yield: [
-    'Use the lowest-cost supported {chain} route and reserve $30–$80 for gas; test a small transfer before moving the main allocation.',
+    'For funding, {routeCost}; test a small transfer before moving the main allocation.',
     'If {name} has a transparent, liquid strategy, start with a {tier} deposit and verify assets, fees, and withdrawal terms before entry.',
-    'Review yield and allocations twice weekly for 15 minutes; claim or compound only when the expected benefit exceeds transaction costs.',
-    'Run the position for 8–12 weeks and budget $60–$220 in transaction costs, separate from the deposit at risk.',
+    'Review yield and allocations in {cadence}; claim or compound only when the expected benefit exceeds transaction costs.',
+    '{budget}',
     'Keep a written record of net yield and changes in strategy exposure; do not assume displayed rates will persist.',
     'Exit if withdrawals queue, strategy exposure changes materially, or net yield turns negative; points and rewards are not guaranteed.'
   ],
   'Yield Aggregator': [
-    'Use the cheapest supported {chain} route and reserve $40–$90 for approvals, deposits, and an exit transaction.',
+    'For funding, {routeCost}; verify approvals, deposits, and the exit transaction.',
     'If {name} exposes an understandable vault, start with a {tier} deposit and compare its net yield and risks with underlying venues.',
-    'Make two 15-minute weekly checks of allocations, fees, and withdrawal liquidity; avoid needless churn or stacked opaque leverage.',
-    'Stay for 8–12 weeks and estimate $80–$250 in costs, separate from vault capital at risk.',
+    'Check allocations, fees, and withdrawal liquidity in {cadence}; avoid needless churn or stacked opaque leverage.',
+    '{budget}',
     'Test the withdrawal path with a small amount and note any lock, queue, or redemption restrictions before scaling.',
     'Withdraw on material strategy or control changes, prolonged withdrawal delays, or loss beyond your limit; no airdrop is promised.'
   ],
   RWA: [
-    'Check jurisdiction and eligibility for {name} before funding; use the cheapest supported {chain} route and reserve $50–$150 for setup and stated costs.',
+    'Check jurisdiction and eligibility for {name} before funding; {routeCost}.',
     'If eligible and the asset terms are clear, make a small allocation within a {tier} cap and retain subscription and redemption records.',
-    'Review statements and issuer notices in two 15-minute sessions weekly; assess allocation and redemption terms once each month.',
-    'Plan for 8–12 weeks and estimate $100–$400 in onboarding and transaction costs, separate from capital at risk.',
+    'Review statements, issuer notices, allocation, and redemption terms within {cadence}.',
+    '{budget}',
     'Check identity, lockups, fees, issuer, and redemption process directly before each new allocation; do not rely on assumed features.',
     'Use only documented redemption channels and exit if issuer, jurisdiction, custody, or redemption risk becomes unacceptable; no token outcome is guaranteed.'
   ],
   'Risk Curators': [
-    'Use the cheapest supported {chain} route and reserve $35–$90 for gas; first verify the vault and a small-deposit withdrawal path.',
+    'For funding, {routeCost}; first verify the vault and a small-deposit withdrawal path.',
     'If {name} offers a clearly documented curated vault, start with a {tier} position and inspect its underlying markets and curator limits.',
-    'Review utilization, borrow concentration, collateral quality, and published curator changes twice weekly for 15 minutes.',
-    'Commit 8–12 weeks and budget $70–$240 in fees, separate from deposited capital at risk.',
+    'Review utilization, borrow concentration, collateral quality, and published curator changes in {cadence}.',
+    '{budget}',
     'Add capital only after checking liquidity and limits; do not infer protections or incentives that are not documented.',
     'Withdraw if concentration rises, risk parameters change, or liquidity thins; incentives and airdrops are uncertain.'
   ],
   'Liquid Staking': [
-    'Use the cheapest supported {chain} route and keep $30–$80 for gas; check supported assets and unstaking queues before funding.',
+    'For funding, {routeCost}; check supported assets and unstaking queues before entry.',
     'If {name} supports the intended asset, use a {tier} stake and hold its receipt token without unnecessary looping.',
-    'Check exchange rate, validator concentration, and exit terms once weekly in a 15-minute session; claim only when net of fees.',
-    'Maintain the position for 8–12 weeks and estimate $60–$200 in costs, separate from the stake at risk.',
+    'Check exchange rate, validator concentration, and exit terms in {cadence}; claim only when net of fees.',
+    '{budget}',
     'Confirm that the receipt token and redemption route are usable on your chosen network before adding funds.',
     'Exit if peg discount, validator/slashing exposure, or queue duration becomes unacceptable; no distribution is guaranteed.'
   ],
   CDP: [
-    'Use the cheapest supported {chain} route and reserve $40–$100 for gas; verify collateral and debt assets before a small test mint.',
+    'For funding, {routeCost}; verify collateral and debt assets before a small test mint.',
     'If {name} supports the intended collateral, keep a {tier} position and maintain a conservative collateral ratio above 200%; mint only what you can repay.',
-    'Check collateral value, oracle status, and liquidation price twice weekly in 15-minute sessions; top up early rather than near liquidation.',
-    'Run for 8–12 weeks and budget $80–$260 in fees, separate from collateral and debt exposure.',
+    'Check collateral value, oracle status, and liquidation price in {cadence}; top up early rather than near liquidation.',
+    '{budget}',
     'Keep repayment assets available and verify the close-position path before opening the CDP.',
     'Repay and close if oracle, peg, or liquidation risk grows; participation does not ensure tokens.'
   ],
   'Basis Trading': [
-    'Use the cheapest supported {chain} route; reserve $50–$100 for gas and verify funding, borrow, and settlement costs first.',
+    'For funding, {routeCost}; verify funding, borrow, and settlement costs first.',
     'If both legs are supported and liquid on {name}, open a small delta-managed basis position within a {tier} capital cap.',
-    'Review the position in two 20-minute sessions weekly; measure net carry after funding, borrow, and execution fees before rebalancing.',
-    'Continue for 8–10 weeks and allow $100–$350 in fees, separate from capital that remains exposed to loss.',
+    'Review the position in {cadence}; measure net carry after funding, borrow, and execution fees before rebalancing.',
+    '{budget}',
     'Test each leg and its exit liquidity separately; avoid the trade if one leg cannot be closed reliably.',
     'Close if basis reverses, margin headroom shrinks, or liquidity degrades; no airdrop is certain.'
   ],
   'Onchain Capital Allocator': [
-    'Use the cheapest supported {chain} route and reserve $40–$90 for approvals and one withdrawal; inspect the underlying venues first.',
+    'For funding, {routeCost}; inspect the underlying venues first.',
     'If {name} documents its allocation and exits, start with a diversified amount within a {tier} cap and record each exposure.',
-    'Review allocations twice weekly for 15 minutes; adjust weights only for measurable risk, liquidity, or net-yield changes.',
-    'Stay for 8–12 weeks and budget $80–$260 in costs, separate from deposited capital at risk.',
+    'Review allocations in {cadence}; adjust weights only for measurable risk, liquidity, or net-yield changes.',
+    '{budget}',
     'Test the allocator withdrawal and inspect any underlying lockups before increasing the position.',
     'Exit if venues, allocator controls, or redemption access change materially; rewards are never guaranteed.'
   ],
   'Staking Pool': [
-    'Use the cheapest supported {chain} route and keep $30–$80 for gas; verify the asset, lock duration, and unstake mechanics.',
+    'For funding, {routeCost}; verify the asset, lock duration, and unstake mechanics.',
     'If {name} supports the intended pool and its terms are clear, stake within a {tier} cap and avoid borrowing against it.',
-    'Check pool status, validator health, and stated reward accrual once weekly in a 15-minute session; compound only when net-positive.',
-    'Plan for 8–12 weeks and estimate $60–$200 in costs, separate from the stake at risk.',
+    'Check pool status, validator health, and stated reward accrual in {cadence}; compound only when net-positive.',
+    '{budget}',
     'Confirm whether withdrawals are immediate, queued, or locked and retain enough liquid funds for other obligations.',
     'Stop adding if validator health, pool liquidity, or lock rules deteriorate; no token outcome is promised.'
   ]
@@ -128,30 +128,143 @@ const categoryActions: Record<string, string> = {
   'Uncollateralized Lending': 'Review borrower screening, default handling, and loss allocation; if terms are clear, lend only an amount you can afford to lose.'
 };
 
-const chainPreference = ['Base', 'Arbitrum', 'Solana', 'BNB Chain', 'Optimism', 'Polygon', 'Avalanche', 'Ethereum'];
+// Budget assumptions only: no live prices, measured snapshot fees, or token timing.
+export const FARM_COST_ASSUMPTIONS = {
+  version: 1,
+  label: 'Fixed planning assumptions; not measured snapshot costs or live fee quotes.',
+  chain_selection: 'First supported chain in fixed preference order; unknown chains sort by code point. Not a measured cheapest route.',
+  chain_preference: ['Base', 'Arbitrum', 'Solana', 'BNB Chain', 'Optimism', 'Polygon', 'Avalanche', 'Ethereum'],
+  chain_types: {
+    Base: 'evm_l2', Arbitrum: 'evm_l2', Optimism: 'evm_l2',
+    Solana: 'solana', 'BNB Chain': 'other_l1', Polygon: 'other_l1',
+    Avalanche: 'other_l1', Ethereum: 'ethereum_l1'
+  },
+  // Flat USD allowances per modeled transaction, including entry and exit.
+  // Fees cover a generic protocol/service allowance, not notional-based quotes.
+  chain_type_costs: {
+    evm_l2: { gas_per_transaction_usd: 0.5, fees_per_transaction_usd: 1 },
+    solana: { gas_per_transaction_usd: 0.1, fees_per_transaction_usd: 0.5 },
+    other_l1: { gas_per_transaction_usd: 1, fees_per_transaction_usd: 1.5 },
+    ethereum_l1: { gas_per_transaction_usd: 10, fees_per_transaction_usd: 3 },
+    unknown: { gas_per_transaction_usd: 15, fees_per_transaction_usd: 5 }
+  },
+  unknown_chain_policy: 'Use the higher unknown allowance for unrecognized chains or no listed chain; verify support and actual fees before funding.',
+  weeks: 10,
+  horizon_label: 'Usage budgeting horizon only; not a token launch or reward timing prediction.',
+  hourly_time_usd: 25,
+  entry_exit_transactions: 4,
+  default_activity: { sessions_per_week: 2, minutes_per_session: 15, transactions_per_week: 2 },
+  category_activity: {
+    Dexs: { sessions_per_week: 2, minutes_per_session: 15, transactions_per_week: 3 },
+    Derivatives: { sessions_per_week: 3, minutes_per_session: 15, transactions_per_week: 3 },
+    'Basis Trading': { sessions_per_week: 2, minutes_per_session: 20, transactions_per_week: 2 },
+    'Liquid Staking': { sessions_per_week: 1, minutes_per_session: 15, transactions_per_week: 1 },
+    'Staking Pool': { sessions_per_week: 1, minutes_per_session: 15, transactions_per_week: 1 }
+  },
+  capital_tiers: [
+    { tvl_above_usd: 1_000_000_000, min_usd: 500, max_usd: 2_000 },
+    { tvl_at_least_usd: 100_000_000, min_usd: 250, max_usd: 1_000 },
+    { tvl_at_least_usd: 0, min_usd: 100, max_usd: 500 }
+  ],
+  capital_label: 'Modeled principal uses the lower bound of the TVL tier; principal is at risk, not a consumed cost.',
+  total_cost_formula: 'estimated_gas_usd + estimated_fees_usd + time_cost_usd; capital is separate and is not added.',
+  break_even_label: 'Gross reward needed to cover modeled costs, with no assumed yield or other offsets; bps is a share of model-implied value, not a predicted allocation.',
+  exclusions: [
+    'Principal losses, impermanent loss, liquidation, slashing, and depegs.',
+    'Bridge/on-ramp costs, slippage, funding, borrowing interest, insurance premiums, taxes, and variable performance or redemption fees beyond the flat allowance.',
+    'Capital opportunity cost and extra setup/research time outside the weekly time budget.',
+    'No offset for yield, points, or any unconfirmed reward.'
+  ]
+} as const;
+
+type ChainType = keyof typeof FARM_COST_ASSUMPTIONS.chain_type_costs;
+
+function farmBudget(p: FarmProtocol) {
+  const assumptions = FARM_COST_ASSUMPTIONS;
+  const preference: readonly string[] = assumptions.chain_preference;
+  const chain = [...p.chains].sort((a, b) => {
+    const ai = preference.indexOf(a);
+    const bi = preference.indexOf(b);
+    return (ai < 0 ? preference.length : ai) - (bi < 0 ? preference.length : bi)
+      || (a < b ? -1 : a > b ? 1 : 0);
+  })[0] ?? null;
+  const chainTypes: Readonly<Record<string, ChainType>> = assumptions.chain_types;
+  const chainType = chain !== null && Object.hasOwn(chainTypes, chain) ? chainTypes[chain] : 'unknown';
+  const activities: Readonly<Record<string, typeof assumptions.default_activity | typeof assumptions.category_activity[keyof typeof assumptions.category_activity]>> = assumptions.category_activity;
+  const category = p.category ?? 'Uncategorized';
+  const activity = Object.hasOwn(activities, category) ? activities[category] : assumptions.default_activity;
+  const tier = p.tvl_usd > assumptions.capital_tiers[0].tvl_above_usd ? assumptions.capital_tiers[0]
+    : p.tvl_usd >= assumptions.capital_tiers[1].tvl_at_least_usd ? assumptions.capital_tiers[1]
+    : assumptions.capital_tiers[2];
+  return { chain, chainType, activity, tier };
+}
+
+export function buildFarmCost(p: FarmProtocol, impliedValue: number) {
+  const assumptions = FARM_COST_ASSUMPTIONS;
+  const { chain, chainType, activity, tier } = farmBudget(p);
+  const rates = assumptions.chain_type_costs[chainType];
+  const transactions = assumptions.entry_exit_transactions + activity.transactions_per_week * assumptions.weeks;
+  const cents = (usd: number) => Math.round(usd * 100) / 100;
+  const estimatedGas = cents(transactions * rates.gas_per_transaction_usd);
+  const estimatedFees = cents(transactions * rates.fees_per_transaction_usd);
+  const minutesPerWeek = activity.sessions_per_week * activity.minutes_per_session;
+  const timeCost = cents(minutesPerWeek * assumptions.weeks / 60 * assumptions.hourly_time_usd);
+  const totalCost = cents(estimatedGas + estimatedFees + timeCost);
+  return {
+    assumptions_version: assumptions.version,
+    estimate_label: assumptions.label,
+    capital_usd: tier.min_usd,
+    capital_range_usd: { min: tier.min_usd, max: tier.max_usd },
+    capital_label: assumptions.capital_label,
+    chain,
+    chain_type: chainType,
+    chain_selection_label: assumptions.chain_selection,
+    uses_unknown_chain_fallback: chainType === 'unknown',
+    estimated_transactions: transactions,
+    estimated_gas_usd: estimatedGas,
+    estimated_fees_usd: estimatedFees,
+    sessions_per_week: activity.sessions_per_week,
+    minutes_per_session: activity.minutes_per_session,
+    minutes_per_week: minutesPerWeek,
+    weeks: assumptions.weeks,
+    horizon_label: assumptions.horizon_label,
+    hourly_time_usd: assumptions.hourly_time_usd,
+    time_cost_usd: timeCost,
+    total_cost_usd: totalCost,
+    total_cost_label: assumptions.total_cost_formula,
+    break_even_reward_usd: totalCost,
+    // Invalid/nonpositive implied values have no meaningful share denominator.
+    break_even_bps: Number.isFinite(impliedValue) && impliedValue > 0
+      ? totalCost / impliedValue * 10_000 : null,
+    break_even_label: assumptions.break_even_label,
+    exclusions: assumptions.exclusions
+  };
+}
 
 export function buildFarmPlan(p: FarmProtocol, age: number): string[] {
-  const chain = [...p.chains].sort((a, b) => {
-    const ai = chainPreference.indexOf(a);
-    const bi = chainPreference.indexOf(b);
-    return (ai < 0 ? 99 : ai) - (bi < 0 ? 99 : bi) || a.localeCompare(b);
-  })[0] ?? 'the supported network';
-  const tier = p.tvl_usd > 1_000_000_000 ? '$500–$2,000' : p.tvl_usd >= 100_000_000 ? '$250–$1,000' : '$100–$500';
+  const cost = buildFarmCost(p, 0);
+  const chain = cost.chain ?? 'an officially verified supported network (none listed in snapshot)';
+  const dollars = (value: number) => `$${value.toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
+  const tier = `${dollars(cost.capital_range_usd.min)}–${dollars(cost.capital_range_usd.max)}`;
+  const routeCost = `use ${chain} by fixed preference, not a measured cheapest route; allow ${dollars(cost.estimated_gas_usd)} gas and ${dollars(cost.estimated_fees_usd)} protocol/service fees over the whole horizon${cost.uses_unknown_chain_fallback ? ' using the conservative unknown-chain allowance' : ''}`;
+  const cadence = `${cost.sessions_per_week} ${cost.minutes_per_session}-minute sessions weekly (${cost.minutes_per_week} minutes/week)`;
+  const budget = `Use a ${cost.weeks}-week usage budgeting horizon, not a token timing prediction. Fixed assumptions, not measured snapshot costs: ${cost.estimated_transactions} transactions including entry/exit; gas ${dollars(cost.estimated_gas_usd)} + fees ${dollars(cost.estimated_fees_usd)} + time ${dollars(cost.time_cost_usd)} (${cost.minutes_per_week} minutes/week × ${cost.weeks} weeks at ${dollars(cost.hourly_time_usd)}/hour) = ${dollars(cost.total_cost_usd)} total cost and gross break-even reward. Modeled principal ${dollars(cost.capital_usd)} within ${tier} is separately at risk, not consumed or added to cost. Excludes principal losses, bridge/on-ramp costs, slippage, financing, taxes, variable fees beyond the allowance, capital opportunity cost, and extra setup/research time; no yield/reward offsets.`;
   const category = p.category ?? 'Uncategorized';
   const supported = supportedTemplates[category];
   const name = p.name;
   let steps: string[];
 
   if (supported) {
-    steps = supported.map(step => step.replaceAll('{chain}', chain).replaceAll('{name}', name).replaceAll('{tier}', tier));
+    const values: Record<string, string> = { routeCost, cadence, budget, name, tier };
+    steps = supported.map(step => step.replace(/\{(routeCost|cadence|budget|name|tier)\}/g, (_, key: string) => values[key]));
   } else {
     const action = categoryActions[category] ?? `Check whether {name} has a documented, live {category} use case; if so, perform one small genuine action and verify its completion.`;
     steps = [
-      `Use the cheapest supported ${chain} route and reserve $35–$90 for setup, approvals, and one exit transaction; verify the network before funding.`,
+      `For funding, ${routeCost}; verify the network before entry.`,
       `Keep the core position within ${tier} for this TVL tier; start smaller if liquidity, custody, or withdrawal terms are unclear.`,
       action.replaceAll('{name}', name).replaceAll('{category}', category),
-      `Return in two 15-minute sessions weekly to review actual usage, liquidity, costs, and protocol changes; avoid artificial volume or dust transactions.`,
-      `Run this plan for 8–12 weeks and budget $70–$250 in transaction or stated service costs, separate from the position capital at risk.`,
+      `Return in ${cadence} to review actual usage, liquidity, costs, and protocol changes; avoid artificial volume or dust transactions.`,
+      budget,
       `Test the exit route early; reduce or exit if contract, custody, liquidity, eligibility, or redemption risk rises, and do not assume rewards or airdrops.`
     ];
   }

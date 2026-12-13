@@ -17,6 +17,12 @@
     <div class="stats" id="stats" aria-label="Snapshot statistics"></div>
   </header>
   <main>
+    <section class="evidence" aria-labelledby="evidenceTitle">
+      <div class="section-title"><div><span class="label">EVIDENCE FIRST · SEALED SNAPSHOT</span><h2 id="evidenceTitle">What the snapshot supports</h2></div><span class="muted">DIAGNOSTICS, NOT TOKEN LAUNCH FORECASTS</span></div>
+      <div id="evidenceTiles" class="evidence-tiles"></div>
+      <details id="evidenceDetails"><summary>Inspect accounting, validation metrics and fixed cost assumptions</summary><div id="evidenceTables" class="evidence-tables"></div></details>
+    </section>
+    <details class="method-wrap"><summary>Model method · comp calibration and candidate factors</summary>
     <section class="method" aria-label="Methodology">
       <div>
         <span class="label">COMP-CALIBRATED RADAR V2</span>
@@ -27,7 +33,7 @@
         <p>The maturity hump peaks near 540 days, balancing demonstrated usage and launch optionality. Age since listing is a proxy. Growth clips 7D change to [−50%, +100%], with 0.35 sensitivity. Breadth adds 1.5% per extra chain, up to 13.5%.</p>
         <p>A = watchlist + ≥8 category comps, B = ≥4 comps, C = otherwise. A/B scenarios span 0.45–2.2×, C spans 0.3–3×. <b>Records no token ≠ has none.</b></p>
       </div>
-    </section>
+    </section></details>
     <section class="controls" aria-label="Filter protocols">
       <input id="search" type="search" placeholder="Search protocol or slug…" aria-label="Search protocol or slug">
       <select id="category" aria-label="Category"><option value="">All categories</option></select>
@@ -64,7 +70,7 @@
           <th data-sort="age_days"><button type="button">Age <span class="sortdir"></span></button></th>
           <th data-sort="multiple_used"><button type="button">Multiple <span class="sortdir"></span></button></th>
           <th data-sort="implied_value_usd"><button type="button">Implied value <span class="sortdir"></span></button></th>
-          <th scope="col">Confidence</th>
+          <th scope="col">Confidence</th><th scope="col">Rank p10/50/90</th><th scope="col">Propensity</th><th scope="col">Plan cost</th>
         </tr></thead>
         <tbody id="rows"></tbody>
       </table>
